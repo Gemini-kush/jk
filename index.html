@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241522">
+
+  <title>A Little Something for You ♥</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --ink: #fff7f6;
+      --muted: #d8c3cf;
+      --rose: #f3a6b8;
+      --deep: #241522;
+      --plum: #3b2338;
+      --glass: rgba(255, 255, 255, .075);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+
+      background:
+        radial-gradient(circle at 12% 12%, rgba(210, 113, 151, .20), transparent 28rem),
+        radial-gradient(circle at 88% 42%, rgba(143, 100, 165, .18), transparent 30rem),
+        linear-gradient(145deg, #1c1420, #302033 55%, #211722);
+
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: "Playfair Display", serif;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+      background: rgba(28, 20, 32, .78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .navbar-brand {
+      color: var(--ink);
+      letter-spacing: .08em;
+      font-size: .9rem;
+    }
+
+    .nav-link {
+      color: #eadce4 !important;
+      font-size: .9rem;
+    }
+
+    .nav-link:hover {
+      color: var(--rose) !important;
+    }
+
+    .tiny-heart {
+      color: var(--rose);
+      font-size: 1.25rem;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 94vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 7rem 1rem 5rem;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: min(76vw, 620px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 135, 164, .20), transparent 68%);
+      filter: blur(10px);
+      z-index: -1;
+    }
+
+    .eyebrow {
+      color: var(--rose);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 6.7rem);
+      line-height: 1.02;
+      margin: 1.2rem 0;
+    }
+
+    .hero h1 em {
+      color: var(--rose);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      max-width: 590px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* BUTTONS */
+
+    .btn-rose {
+      color: #2b1827;
+      background: linear-gradient(135deg, #ffd0d9, #ee9eb4);
+      border: 0;
+      border-radius: 999px;
+      padding: .9rem 1.5rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(238, 158, 180, .18);
+      transition: .25s ease;
+    }
+
+    .btn-rose:hover {
+      color: #2b1827;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 35px rgba(238, 158, 180, .28);
+    }
+
+    .btn-outline-soft {
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      padding: .85rem 1.4rem;
+    }
+
+    .btn-outline-soft:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .09);
+      border-color: var(--rose);
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-kicker {
+      color: var(--rose);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+    }
+
+    .soft-text {
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* GLASS CARDS */
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .12);
+      backdrop-filter: blur(12px);
+    }
+
+    .letter-card {
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    .letter-card p {
+      color: #f0dfe7;
+      line-height: 2;
+      font-size: 1.02rem;
+    }
+
+    /* MOMENT CARDS */
+
+    .moment {
+      height: 100%;
+      padding: 1.7rem;
+      position: relative;
+      overflow: hidden;
+
+      transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+    }
+
+    .moment::after {
+      content: "♥";
+      position: absolute;
+      right: 1.3rem;
+      bottom: 1rem;
+      color: var(--rose);
+      font-size: 1.3rem;
+      opacity: 0;
+      transform: translateY(8px) scale(.7);
+      transition: .35s ease;
+      pointer-events: none;
+    }
+
+    .moment:hover,
+    .moment:focus-within {
+      transform: translateY(-7px);
+      background: rgba(255, 255, 255, .12);
+      border-color: rgba(243, 166, 184, .4);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .22);
+    }
+
+    .moment:hover::after,
+    .moment:focus-within::after {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .moment .number {
+      color: var(--rose);
+      font-size: .75rem;
+      letter-spacing: .15em;
+    }
+
+    .moment h3 {
+      font-size: 1.4rem;
+      margin: .8rem 0;
+    }
+
+    .moment p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* QUOTE */
+
+    .quote {
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      line-height: 1.45;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .quote em {
+      color: var(--rose);
+    }
+
+    /* CLOSING */
+
+    .closing {
+      padding: 7rem 0;
+      text-align: center;
+    }
+
+    /* SURPRISE MESSAGE */
+
+    .surprise-box {
+      max-width: 550px;
+      margin: 25px auto 0;
+      padding: 25px;
+      border: 1px solid rgba(243, 166, 184, .3);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .06);
+
+      animation: surpriseReveal .7s ease;
+    }
+
+    .surprise-box .surprise-heart {
+      font-size: 2rem;
+      color: var(--rose);
+      margin-bottom: 15px;
+    }
+
+    @keyframes surpriseReveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* FLOATING HEARTS */
+
+    .float-heart {
+      position: fixed;
+      bottom: -30px;
+      color: rgba(243, 166, 184, .55);
+      pointer-events: none;
+      z-index: 10;
+      animation: floatUp 7s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: .8;
+      }
+
+      to {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+      }
+    }
+
+    /* REVEAL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =================================
+       ROMANTIC MINI MUSIC PLAYER
+    ================================= */
+
+    .music-widget {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      width: 265px;
+    }
+
+    .music-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(38, 25, 39, .94);
+      border: 1px solid rgba(243, 166, 184, .35);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .4);
+      backdrop-filter: blur(18px);
+    }
+
+    .music-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .music-cover {
+      width: 47px;
+      height: 47px;
+      min-width: 47px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #713d60, #e99db4);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 15px rgba(243, 166, 184, .2);
+    }
+
+    .music-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-info h6 {
+      font-size: .83rem;
+      margin: 0 0 3px;
+      color: var(--ink);
+    }
+
+    .music-info p {
+      color: var(--muted);
+      font-size: .7rem;
+      margin: 0;
+    }
+
+    .music-play {
+      border: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #2b1827;
+      display: grid;
+      place-items: center;
+      transition: .2s ease;
+    }
+
+    .music-play:hover {
+      transform: scale(1.1);
+      background: #ffd0d9;
+    }
+
+    .music-bottom {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 13px;
+    }
+
+    .music-bottom i {
+      font-size: .72rem;
+      color: var(--rose);
+    }
+
+    .music-volume {
+      width: 100%;
+      height: 4px;
+      accent-color: var(--rose);
+      cursor: pointer;
+    }
+
+    .music-status {
+      font-size: .65rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .music-status.playing {
+      color: var(--rose);
+    }
+
+    /* PLAYER DISC ANIMATION */
+
+    .music-cover.playing i {
+      animation: musicPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes musicPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.22);
+      }
+    }
+
+    /* FOOTER */
+
+    footer {
+      color: #bdaab7;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 1.5rem 0;
+      font-size: .8rem;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:576px) {
+
+      .music-widget {
+        bottom: 12px;
+        right: 12px;
+        width: 235px;
+      }
+
+      .music-card {
+        padding: 11px;
+      }
+
+      .music-cover {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+    <div class="container">
+
+      <a class="navbar-brand serif" href="#home">
+        A LITTLE SOMETHING <span class="tiny-heart">♥</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+
+        <ul class="navbar-nav ms-auto gap-lg-3">
+
+          <li class="nav-item">
+            <a class="nav-link" href="#letter">A few words</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#little-things">The little things</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#ending">One last thing</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero" id="home">
+
+    <div class="container">
+
+      <div class="eyebrow">
+        Made with a little courage and a lot of care
+      </div>
+
+      <h1 class="serif">
+        For you,<br>
+        <em>Jona.</em>
+      </h1>
+
+      <p class="hero-copy mx-auto mb-4">
+
+        Some feelings are difficult to put into a text message.
+        So I thought I'd make a little corner of the internet
+        to say what I mean, properly.
+
+      </p>
+
+      <a class="btn btn-rose me-2 mb-2" href="#letter">
+        Read my note ♥
+      </a>
+
+      <a class="btn btn-outline-soft mb-2" href="#little-things">
+        Take a little look
+      </a>
+
+      <div class="mt-5 small" style="color:#bdaab7">
+        Scroll slowly. There's no rush.
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- LETTER -->
+
+    <section class="section" id="letter">
+
+      <div class="container">
+
+        <div class="row justify-content-center">
+
+          <div class="col-lg-9 reveal">
+
+            <div class="text-center mb-4">
+
+              <div class="section-kicker">
+                A few words from me
+              </div>
+
+              <h2 class="section-title serif mt-2">
+                Something I wanted you to know
+              </h2>
+
+            </div>
+
+            <article class="glass-card letter-card">
+
+              <p class="serif fs-4 mb-4">
+                Dear Jona,
+              </p>
+
+              <p>
+                I don't always find the right words at the right time,
+                but that doesn't mean I don't care. You cross my mind
+                in the smallest moments — when something funny happens,
+                when I hear a song, or when I simply wish I could tell
+                you about my day.
+              </p>
+
+              <p>
+                I love the little things about talking to you:
+                the random conversations, the laughter, the ordinary
+                moments that somehow become special. Your presence
+                means a lot to me, and I never want you to feel that
+                I take it for granted.
+              </p>
+
+              <p>
+                I know I may not get everything right. If I've hurt
+                or upset you, I'm genuinely sorry. I want to understand
+                how you feel, not talk over it or make excuses.
+                Whenever you're ready, I'd like us to talk honestly
+                and calmly.
+              </p>
+
+              <p>
+                I'm sharing this because I wanted you to know how I feel —
+                not to put pressure on you or expect an immediate reply.
+                Take your time. Your feelings matter too.
+              </p>
+
+              <p class="serif fs-4 mb-0">
+                With care, <span class="tiny-heart">♥</span>
+              </p>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LITTLE THINGS -->
+
+    <section class="section pt-0" id="little-things">
+
+      <div class="container">
+
+        <div class="text-center mb-5 reveal">
+
+          <div class="section-kicker">
+            It's the little things
+          </div>
+
+          <h2 class="section-title serif mt-2">
+            The things I appreciate
+          </h2>
+
+          <p class="soft-text mx-auto" style="max-width:580px">
+            Not grand gestures. Just the small things
+            that make someone important.
+          </p>
+
+        </div>
+
+
+        <div class="row g-3">
+
+          <div class="col-md-4 reveal">
+
+            <div class="glass-card moment">
+
+              <div class="number">01 / YOUR PRESENCE</div>
+
+              <h3 class="serif">The comfort</h3>
+
+              <p>
+                Even an ordinary conversation with you can
+                make an ordinary day feel a little brighter.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4 reveal">
+
+            <div class="glass-card moment">
+
+              <div class="number">02 / YOUR SMILE</div>
+
+              <h3 class="serif">The little details</h3>
+
+              <p>
+                There are things about you that stay in my mind
+                long after the moment has passed.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4 reveal">
+
+            <div class="glass-card moment">
+
+              <div class="number">03 / YOU, ALWAYS</div>
+
+              <h3 class="serif">My favourite person</h3>
+
+              <p>
+                Out of all the little things life brings,
+                having you as part of my world is something
+                I'll always be grateful for.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="row g-3 pt-3">
+
+          <div class="col-md-4 reveal">
+
+            <div class="glass-card moment">
+
+              <div class="number">04 / YOUR EYES</div>
+
+              <h3 class="serif">A thousand little feelings</h3>
+
+              <p>
+                I could look into your eyes a thousand times
+                and still find something new to fall in love with.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4 reveal">
+
+            <div class="glass-card moment">
+
+              <div class="number">05 / MY SAFE PLACE</div>
+
+              <h3 class="serif">A little peace</h3>
+
+              <p>
+                Somehow, even on the most difficult days,
+                the thought of you makes everything feel
+                a little lighter.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4 reveal">
+
+            <div class="glass-card moment">
+
+              <div class="number">06 / THE LITTLE THINGS</div>
+
+              <h3 class="serif">Everything about you</h3>
+
+              <p>
+                It's the smallest things about you that stay
+                with me — your smile, your words, your little
+                habits and all the moments that make you, you.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- QUOTE -->
+
+    <section class="section">
+
+      <div class="container text-center reveal">
+
+        <div class="section-kicker mb-3">
+          A thought I keep coming back to
+        </div>
+
+        <p class="quote serif">
+
+          "I don't need every moment to be perfect.
+          I just hope we can keep choosing
+          <em>honesty, kindness,</em>
+          and understanding."
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section class="closing" id="ending">
+
+      <div class="container reveal">
+
+        <div class="section-kicker">
+          Before you go
+        </div>
+
+        <h2 class="section-title serif mt-3 mb-3">
+          That's all I wanted to say.
+        </h2>
+
+        <p class="soft-text mx-auto mb-4" style="max-width:560px">
+
+          Thank you for taking a moment to read this.
+          No pressure to find the perfect response.
+          I just wanted to be honest with you.
+
+        </p>
+
+        <button class="btn btn-rose" id="surpriseButton" type="button">
+          Click for a tiny surprise ♥
+        </button>
+
+        <!-- SURPRISE MESSAGE -->
+
+        <div id="surpriseMessage" class="surprise-box" hidden>
+
+          <div class="surprise-heart">♥</div>
+
+          <h3 class="serif mb-3" id="surpriseTitle">
+            Just a little reminder
+          </h3>
+
+          <p class="soft-text mb-3" id="surpriseText">
+            Someone out there thinks about your smile,
+            hopes you're doing okay, and wishes you
+            nothing but happiness.
+          </p>
+
+          <small style="color:var(--rose)" id="surpriseCount">
+            A little surprise for you ♥
+          </small>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+
+      <span>Made with care and love just for JONA.</span>
+
+      <span>© All My rights has been reserved for JONA ♥</span>
+
+      <span>Made with love.</span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ==================================
+       ROMANTIC MINI MUSIC PLAYER
+  =================================== -->
+
+  <div class="music-widget">
+
+    <div class="music-card">
+
+      <div class="music-top">
+
+        <div class="music-cover" id="musicCover">
+          <i class="fa-solid fa-music"></i>
+        </div>
+
+        <div class="music-info">
+
+          <h6 class="serif">
+            Glimpse of Us
+          </h6>
+
+          <p>
+            Joji · A little song for you
+          </p>
+
+        </div>
+
+        <button class="music-play" id="musicButton" type="button" aria-label="Play music">
+
+          <i class="fa-solid fa-play" id="musicIcon"></i>
+
+        </button>
+
+      </div>
+
+
+      <div class="music-bottom">
+
+        <i class="fa-solid fa-volume-low"></i>
+
+        <input type="range" class="music-volume" id="musicVolume" min="0" max="100" value="12"
+          aria-label="Music volume">
+
+        <i class="fa-solid fa-volume-high"></i>
+
+      </div>
+
+
+      <div class="music-status" id="musicStatus">
+        A little melody for your moments ♥
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- LOCAL MUSIC FILE -->
+
+  <audio id="backgroundMusic" src="assets/glimpse-of-us.mp3" loop preload="auto">
+  </audio>
+
+
+  <!-- BOOTSTRAP -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <script>
+
+    /* =================================
+       REVEAL ANIMATIONS
+    ================================= */
+
+    const revealObserver = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('visible');
+
+          revealObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, { threshold: 0.12 });
+
+
+    document.querySelectorAll('.reveal').forEach(el => {
+
+      revealObserver.observe(el);
+
+    });
+
+
+    /* =================================
+       MULTIPLE TINY SURPRISES
+    ================================= */
+
+    const surprises = [
+
+      {
+        title: "Just a little reminder ♥",
+        text: "Someone out there thinks about your smile, hopes you're doing okay, and wishes you nothing but happiness."
+      },
+
+      {
+        title: "If I could make a wish...",
+        text: "It would be for more random conversations, more laughter, and more beautiful little memories with you."
+      },
+
+      {
+        title: "A little secret...",
+        text: "Sometimes the smallest notification from you can make an ordinary day feel a little more special."
+      },
+
+      {
+        title: "One thing I hope...",
+        text: "I hope life gives you countless reasons to smile, even on the days when things don't go as planned."
+      },
+
+      {
+        title: "My favourite coincidence ♥",
+        text: "Out of all the people in this world, I'm glad our paths crossed. That's a little thing I'll always appreciate."
+      },
+
+      {
+        title: "And finally...",
+        text: "If this little website made you smile even once, then every minute spent creating it was worth it."
+      }
+
+    ];
+
+
+    let surpriseIndex = -1;
+
+    const surpriseButton = document.getElementById('surpriseButton');
+
+    const surpriseMessage = document.getElementById('surpriseMessage');
+
+    surpriseButton.addEventListener('click', () => {
+
+      surpriseIndex = (surpriseIndex) % surprises.length;
+
+      const current = surprises[surpriseIndex];
+
+      surpriseMessage.hidden = false;
+
+      document.getElementById('surpriseTitle').textContent = current.title;
+
+      document.getElementById('surpriseText').textContent = current.text;
+
+      document.getElementById('surpriseCount').textContent =
+        `Little surprise ${surpriseIndex} of ${surprises.length} ♥`;
+
+      surpriseButton.textContent =
+        surpriseIndex === surprises.length
+          ? "Read them again ♥"
+          : "One more little surprise ♥";
+
+    });
+
+
+    /* =================================
+       FLOATING HEARTS
+    ================================= */
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+
+    if (!reduceMotion) {
+
+      setInterval(() => {
+
+        const heart = document.createElement('span');
+
+        heart.className = 'float-heart';
+
+        heart.textContent = Math.random() > 0.5 ? '♥' : '♡';
+
+        heart.style.left = Math.random() * 96 + 'vw';
+
+        heart.style.fontSize =
+          (12 + Math.random() * 18) + 'px';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7200);
+
+      }, 1800);
+
+    }
+
+
+    /* =================================
+       LOCAL BACKGROUND MUSIC PLAYER
+    ================================= */
+
+    const music = document.getElementById('backgroundMusic');
+
+    const musicButton = document.getElementById('musicButton');
+
+    const musicIcon = document.getElementById('musicIcon');
+
+    const musicCover = document.getElementById('musicCover');
+
+    const musicVolume = document.getElementById('musicVolume');
+
+    const musicStatus = document.getElementById('musicStatus');
+
+
+    // Initial volume: 12%
+
+    music.volume = 0.12;
+
+
+    // Update player appearance
+
+    function updateMusicPlayer(playing) {
+
+      if (playing) {
+
+        musicIcon.className = 'fa-solid fa-pause';
+
+        musicButton.setAttribute('aria-label', 'Pause music');
+
+        musicCover.classList.add('playing');
+
+        musicStatus.textContent = 'Now playing · Glimpse of Us ♥';
+
+        musicStatus.classList.add('playing');
+
+      } else {
+
+        musicIcon.className = 'fa-solid fa-play';
+
+        musicButton.setAttribute('aria-label', 'Play music');
+
+        musicCover.classList.remove('playing');
+
+        musicStatus.textContent = 'A little melody for your moments ♥';
+
+        musicStatus.classList.remove('playing');
+
+      }
+
+    }
+
+
+    // Play / Pause
+
+    musicButton.addEventListener('click', async () => {
+
+      if (music.paused) {
+
+        musicStatus.textContent = 'Loading your song...';
+
+        try {
+
+          await music.play();
+
+          updateMusicPlayer(true);
+
+        } catch (error) {
+
+          musicStatus.textContent =
+            'Song unavailable. Check your MP3 file.';
+
+          updateMusicPlayer(false);
+
+          console.error('Music playback error:', error);
+
+        }
+
+      } else {
+
+        music.pause();
+
+        updateMusicPlayer(false);
+
+      }
+
+    });
+
+
+    // Volume slider
+
+    musicVolume.addEventListener('input', () => {
+
+      music.volume = Number(musicVolume.value) / 100;
+
+      music.muted = music.volume === 0;
+
+    });
+
+
+    // Sync player when music ends or pauses
+
+    music.addEventListener('pause', () => {
+
+      updateMusicPlayer(false);
+
+    });
+
+
+    music.addEventListener('play', () => {
+
+      updateMusicPlayer(true);
+
+    });
+
+
+    music.addEventListener('error', () => {
+
+      musicStatus.textContent =
+        'Could not load music. Check glimpse-of-us.mp3';
+
+      updateMusicPlayer(false);
+
+    });
+
+
+    // No forced autoplay:
+    // Browser requires a user interaction before audio can play.
+    // Music keeps playing while navigating and scrolling.
+
+
+  </script>
+
+</body>
+
+</html>
