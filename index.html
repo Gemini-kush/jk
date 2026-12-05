@@ -166,6 +166,37 @@
       border-color: var(--rose);
     }
 
+    /* SMALL WEBSITE UPDATE NOTE */
+
+    .website-note {
+      width: min(100%, 520px);
+      margin: 2rem auto 0;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      border: 1px solid rgba(243, 166, 184, .28);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .055);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+      backdrop-filter: blur(10px);
+    }
+
+    .website-note .note-label {
+      display: block;
+      margin-bottom: .4rem;
+      color: var(--rose);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .website-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.75;
+    }
+
     /* SECTIONS */
 
     .section {
@@ -536,6 +567,61 @@
       }
 
     }
+
+
+    .website-note {
+      width: min(100%, 520px);
+      margin: 2rem auto 0;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(243, 166, 184, .28);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .055);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .12);
+      backdrop-filter: blur(10px);
+    }
+
+    .website-note .note-label {
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--rose);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    .website-note p {
+      margin-bottom: 1.3rem;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.85;
+    }
+
+    .note-link {
+      display: inline-block;
+      padding: .7rem 1.4rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ffd0d9, #ee9eb4);
+      color: #2b1827;
+      font-size: .85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all .3s ease;
+    }
+
+    .note-link:hover {
+      color: #2b1827;
+      text-decoration: none;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(243, 166, 184, .2);
+    }
+
+    .note-footer {
+      margin-top: 1rem;
+      color: #bdaab7;
+      font-size: .72rem;
+      font-style: italic;
+    }
   </style>
 </head>
 
@@ -617,6 +703,29 @@
       <div class="mt-5 small" style="color:#bdaab7">
         Scroll slowly. There's no rush.
       </div>
+
+
+      <div class="website-note">
+        <span class="note-label">
+          <i class="fa-regular fa-envelope me-1"></i> A LITTLE NOTE FOR JONA
+        </span>
+
+        <p>
+          I made another little website, Jona. If you ever come across this,
+          take a look whenever you feel like it. I hope it brings a little
+          smile to your face.
+
+          <br><br>
+
+          And if you do see this, just let me know.
+          No pressure — I simply wanted to share something I made.
+        </p>
+
+        <a href="https://gemini-kush.github.io/to-my-ada/" class="note-link" target="_blank" rel="noopener noreferrer">
+          Take a little look <i class="fa-solid fa-heart ms-1"></i>
+        </a>  
+      </div>
+
 
     </div>
 
